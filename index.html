@@ -6346,7 +6346,34 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <script type="module" async data-framer-bundle="main" fetchpriority="low" src="https://framerusercontent.com/sites/2JuVBHXuVWf5KUIoJAL9Y/script_main.B9BtuAKy.mjs"></script>
     <div id="svg-templates" style="position: absolute; overflow: hidden; bottom: 0; left: 0; width: 0; height: 0; z-index: 0; contain: strict" aria-hidden="true"></div>
     <!-- Start of bodyEnd -->
-<button id="join-us" style="position: fixed; bottom: 20px; left: 20px; z-index: 9999; cursor: pointer;">Join Us</button>
+<script>
+  // Vänta tills sidan laddats
+  document.addEventListener("DOMContentLoaded", function() {
+    // Hitta knappen via Framer data-id eller text
+    // Om du vet texten på knappen är "Join Us" kan vi använda det
+    const joinButton = Array.from(document.querySelectorAll("div, button"))
+                            .find(el => el.textContent.trim() === "Join Us");
+    
+    if (joinButton) {
+      // Gör knappen klickbar visuellt
+      joinButton.style.cursor = "pointer";
+      joinButton.style.zIndex = "9999"; // ligger ovanpå andra element
+      joinButton.style.position = "relative"; // säkerställ att z-index fungerar
+      
+      // Lägg till click-event som skickar dataLayer event
+      joinButton.addEventListener("click", function() {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: "join_us"
+        });
+        console.log("join_us triggat!");
+      });
+    } else {
+      console.log("Join Us-knappen hittades inte!");
+    }
+  });
+</script>
+
 
 
     <!-- End of bodyEnd -->
